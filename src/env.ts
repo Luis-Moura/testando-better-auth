@@ -6,4 +6,4 @@ const envSchema = z.object({
 	BETTER_AUTH_URL: z.url(),
 });
 
-export const env = envSchema.parse(Bun.env);
+export const env = envSchema.parse(process.env);
