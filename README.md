@@ -1,4 +1,4 @@
-# Better Auth Study Project
+# Testando o Better-Auth
 
 Este é um projeto de estudos para explorar a integração entre **Better Auth**, **Elysia**, **Drizzle** e **Bun** em uma aplicação web simples com autenticação e banco de dados.
 
