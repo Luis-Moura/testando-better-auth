@@ -1,9 +1,9 @@
-import { pgTable, text, timestamp, uuid } from "drizzle-orm/pg-core";
+import { pgTable, text, timestamp } from "drizzle-orm/pg-core";
 import { users } from "./users";
 import { randomUUIDv7 } from "bun";
 
 export const sessions = pgTable("sessions", {
-	id: uuid("id")
+	id: text("id")
 		.primaryKey()
 		.$defaultFn(() => randomUUIDv7()),
 	expiresAt: timestamp("expires_at").notNull(),
@@ -14,7 +14,7 @@ export const sessions = pgTable("sessions", {
 		.notNull(),
 	ipAddress: text("ip_address"),
 	userAgent: text("user_agent"),
-	userId: uuid("user_id")
+	userId: text("user_id")
 		.notNull()
 		.references(() => users.id, { onDelete: "cascade" }),
 });

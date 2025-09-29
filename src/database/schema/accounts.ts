@@ -1,14 +1,14 @@
 import { randomUUIDv7 } from "bun";
-import { pgTable, text, timestamp, uuid } from "drizzle-orm/pg-core";
+import { pgTable, text, timestamp } from "drizzle-orm/pg-core";
 import { users } from "./users";
 
 export const accounts = pgTable("accounts", {
-	id: uuid("id")
+	id: text("id")
 		.primaryKey()
 		.$defaultFn(() => randomUUIDv7()),
-	accountId: uuid("account_id").notNull(),
-	providerId: uuid("provider_id").notNull(),
-	userId: uuid("user_id")
+	accountId: text("account_id").notNull(),
+	providerId: text("provider_id").notNull(),
+	userId: text("user_id")
 		.notNull()
 		.references(() => users.id, { onDelete: "cascade" }),
 	accessToken: text("access_token"),

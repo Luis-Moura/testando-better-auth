@@ -1,8 +1,8 @@
 import { randomUUIDv7 } from "bun";
-import { boolean, pgTable, text, timestamp, uuid } from "drizzle-orm/pg-core";
+import { boolean, pgTable, text, timestamp } from "drizzle-orm/pg-core";
 
 export const users = pgTable("users", {
-	id: uuid("id")
+	id: text("id")
 		.primaryKey()
 		.$defaultFn(() => randomUUIDv7()),
 	name: text("name").notNull(),
